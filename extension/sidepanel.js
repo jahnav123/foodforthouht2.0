@@ -419,12 +419,8 @@ function renderBreakBoxTab() {
       </div>
 
       ${state.batchMode === "batch" ? `
-        <div class="muted" style="margin-top:8px;font-weight:700;">Simulate matched batch size (Option B):</div>
-        <div class="batch-grid">
-          ${[1, 2, 3, 4].map((n) => {
-            const t = BREAKBOX_CONFIG.feeLadder[n];
-            return `<button class="bpill ${state.batchSize === n ? "active" : ""}" data-bn="${n}"><strong>${n}/4</strong>−₹${t.refund}</button>`;
-          }).join("")}
+        <div class="notice-box" style="margin-top:8px;font-size:11px;">
+          ✓ You'll be matched automatically with nearby orders (≤1 km). If matched, up to <strong>₹20 auto-refunds</strong> at 10:50 AM — no action needed from you.
         </div>
       ` : ""}
 
@@ -702,6 +698,17 @@ function renderOpsMathTab() {
 
   elBody.innerHTML = `
     <div class="card">
+      <div class="card-title"><span>Simulate Matched Batch Size</span><span class="badge sim">DEMO CONTROL</span></div>
+      <div class="muted" style="margin-bottom:8px;">In the real app, this is determined automatically by how many students in the same 1 km zone order during the same window. Toggle here to see the refund & economics change.</div>
+      <div class="batch-grid">
+        ${[1, 2, 3, 4].map((n) => {
+          const t = BREAKBOX_CONFIG.feeLadder[n];
+          return `<button class="bpill ${state.batchSize === n ? "active" : ""}" data-bn="${n}"><strong>${n}/4</strong><span style="font-size:9px;display:block;">−₹${t.refund}</span></button>`;
+        }).join("")}
+      </div>
+    </div>
+
+    <div class="card">
       <div class="card-title"><span>Max 4-Bag Rider Cap</span><span class="badge sim">≤ 1 KM</span></div>
       <div class="slot-grid">${slots}</div>
     </div>
@@ -725,6 +732,8 @@ function renderOpsMathTab() {
       <p class="muted" style="margin-top:6px;">*Illustrative pilot assumptions vs ~₹12 baseline single peak order (₹48 rider payout). Fixed drop at Central Guard Desk.</p>
     </div>
   `;
+
+  elBody.querySelectorAll("[data-bn]").forEach((b) => b.addEventListener("click", () => { state.batchSize = Number(b.dataset.bn); renderBody(); }));
 }
 
 function renderBody() {

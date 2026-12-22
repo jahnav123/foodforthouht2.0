@@ -444,7 +444,7 @@ function renderCheckoutScreen() {
           <div class="option-title"><span class="radio-circle"></span> Batch & Save</div>
           <span class="reason-chip">Save up to ₹20</span>
         </div>
-        <div class="card-sub">
+      <div class="card-sub">
           Matched invisibly behind the scenes (≤1 km cluster, max 4 orders/rider). Pay ₹35 now — auto-refunded at 10:50 AM if batched. Single orders still go through.
         </div>
       </div>
@@ -469,7 +469,14 @@ function renderCheckoutScreen() {
           <span>Est. auto-refund at 10:50 AM (${preview.effectiveBatchSize}/4 demo)</span>
           <span>− ₹${preview.refundAmount}</span>
         </div>
-      ` : ""}
+        <div class="notice-box" style="margin-top:8px;">
+          ✓ Matching happens automatically — use the <strong>Demo Controls</strong> tab on the right to simulate different batch sizes and see the refund change.
+        </div>
+      ` : `
+        <div class="notice-box" style="margin-top:8px;background:var(--swiggy-soft);border-color:rgba(252,128,25,0.25);color:var(--swiggy-dark);">
+          Dedicated rider dispatched directly to ${CAMPUS_CONFIG.pickupPoint} at ₹35 flat. No batching.
+        </div>
+      `}
       <div class="notice-box" style="margin-top:8px;">
         <strong>No surprise cooking:</strong> At <strong>${CAMPUS_CONFIG.lunchWindow.confirmPopupTime}</strong> you'll get a <strong>Confirm / Edit / Cancel</strong> pop-up. If you're in class and miss it, it auto-confirms so you don't miss lunch.
       </div>
