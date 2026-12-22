@@ -84,7 +84,15 @@ The bridge listens on `http://127.0.0.1:8787` and connects to `https://mcp.swigg
 
 
 
-https://github.com/user-attachments/assets/340c9a33-377f-4f11-9203-5d4e0a090155
+
+
+
+https://github.com/user-attachments/assets/aa7bc5a0-86ed-486e-bb91-e536050cff5b
+
+
+
+
+
 
 
 
