@@ -348,9 +348,6 @@ function renderBreakBoxTab() {
         <input class="input" id="searchInput" placeholder="Search food (e.g. bowl, roll, thali)" value="${state.searchQuery}" />
         <button class="btn sm" id="btnSearchMcp" ${state.busy ? "disabled" : ""}>${state.busy ? "..." : "Search"}</button>
       </div>
-      <div class="row" style="margin-top:6px;">
-        <button class="btn ghost sm" style="flex:1;" id="btnPullTab">Read Open swiggy.com Tab</button>
-      </div>
     </div>
 
     <!-- AI Preferences -->
@@ -442,31 +439,6 @@ function renderBreakBoxTab() {
   if (addrSelect) addrSelect.addEventListener("change", (e) => { state.selectedAddressId = e.target.value; });
   elBody.querySelector("#searchInput").addEventListener("input", (e) => { state.searchQuery = e.target.value; });
   elBody.querySelector("#btnSearchMcp").addEventListener("click", runLiveSearch);
-  elBody.querySelector("#btnPullTab").addEventListener("click", async () => {
-    await readActiveSwiggyTab();
-    if (state.pageContext?.dishCandidates?.length) {
-      state.meals = state.pageContext.dishCandidates
-        .filter(d => d.price >= 40 && d.price <= 400)
-        .map((d, i) => ({
-          id: `tab-${i}`,
-          name: d.name,
-          restaurantName: state.pageContext.restaurantName || "Active swiggy.com tab",
-          price: d.price,
-          distanceKm: null,
-          veg: null,
-          tags: ["Open Tab"],
-          source: "swiggy-tab"
-        }));
-      if (state.meals.length === 0) {
-        showToast("No individual menu items found — scroll to the menu section and retry");
-        return;
-      }
-      state.mealsSource = "swiggy-tab";
-      state.selectedMeal = state.meals[0];
-      state.cart = [state.meals[0]];
-      renderBody();
-    }
-  });
   elBody.querySelector("#budgetSlider").addEventListener("input", (e) => {
     state.budget = Number(e.target.value);
     renderBody();
