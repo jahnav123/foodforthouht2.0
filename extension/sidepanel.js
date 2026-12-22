@@ -357,7 +357,7 @@ function renderBreakBoxTab() {
         <span>2. Budget & AI “Decide for me”</span>
         <span class="badge sim">₹${state.budget}</span>
       </div>
-      <input type="range" id="budgetSlider" min="100" max="300" step="10" value="${state.budget}" style="width:100%;accent-color:var(--swiggy);" />
+      <input type="range" id="budgetSlider" min="100" max="1000" step="1" value="${state.budget}" style="width:100%;accent-color:var(--swiggy);" />
       <div class="chip-row" style="margin-top:6px;">
         ${[["all", "All"], ["veg", "Veg"]].map(([id, lbl]) => `<button class="chip ${state.diet === id ? "active" : ""}" data-diet="${id}">${lbl}</button>`).join("")}
         ${[["balanced", "Balanced"], ["protein", "Protein"], ["budget", "Savings"]].map(([id, lbl]) => `<button class="chip ${state.mood === id ? "active" : ""}" data-mood="${id}">${lbl}</button>`).join("")}

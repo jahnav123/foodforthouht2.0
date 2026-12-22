@@ -148,7 +148,7 @@ function renderSetupScreen() {
           <span>Lunch budget</span>
           <span class="budget-value" id="budgetLabel">₹${state.budget}</span>
         </div>
-        <input type="range" id="budgetRange" min="110" max="220" step="10" value="${state.budget}" />
+        <input type="range" id="budgetRange" min="110" max="1000" step="1" value="${state.budget}" />
         <div class="card-sub">AI prioritizes nearby warm meals under this cap.</div>
       </div>
     </div>
