@@ -10,8 +10,8 @@
 | **Problem statement:** *What should Swiggy build next for India's college students?* | BreakBox converts the daily ~60-minute campus lunch window from chaotic on-demand peak delivery into a predictable, pre-ordered, batched experience. |
 | **Clear link to Swiggy's core ecosystem** | Built on Swiggy Food's existing restaurant supply, delivery fleet, UPI/payments, tracking, and personalisation layer; scale pathways through Swiggy One Student and Dineout quick-pickup. |
 | **Primary campus validation** | Interview-based insight capture documented in [`BUSINESS_CASE.md`](./BUSINESS_CASE.md) (replace placeholders with real campus notes before submission). |
-| **Business case (70% weightage)** | Full problem framing, unit economics, stakeholder value, pilot plan, cost estimate, risks, and success metrics in [`BUSINESS_CASE.md`](./BUSINESS_CASE.md). |
-| **Prototype demonstration (30% weightage)** | Functional Chrome extension prototype in [`extension/`](./extension/), backed by a live Swiggy MCP bridge in [`bridge/`](./bridge/). |
+| **Business case** | Full problem framing, unit economics, stakeholder value, pilot plan, cost estimate, risks, and success metrics in [`BUSINESS_CASE.md`](./BUSINESS_CASE.md). |
+| **Prototype** | Functional Chrome extension prototype in [`extension/`](./extension/), backed by a live Swiggy MCP bridge in [`bridge/`](./bridge/). |
 | **Swiggy MCP usage** | Live OAuth 2.1 + PKCE connection to `https://mcp.swiggy.com/food`; real `tools/list` and `tools/call` with a read-only Swiggy tab inspector and simulated BreakBox flow. |
 | **Evaluation checklist & dates** | Tracked in [`REQUIREMENTS.md`](./REQUIREMENTS.md). |
 
