@@ -79,19 +79,17 @@ The bridge listens on `http://127.0.0.1:8787` and connects to `https://mcp.swigg
 
 ---
 
-## 5. Demo Walkthrough (~90 seconds)
+## 5. Demo Walkthrough 
 
-1. **0:00–0:15 — Setup & AI:** Show the `11:30 AM – 2:00 PM` window, set budget `₹160`, use AI *"Decide for me"*, add/remove multiple items in the cart.
-2. **0:15–0:30 — Context & 1 km rule:** Show read-only Live Tab / MCP context; explain the ≤1 km eligibility rule that keeps food hot.
-3. **0:30–0:45 — Checkout & Option B:** Highlight *Batch & Save* vs *Direct (Solo)*, `₹35` upfront fee, and the pre-prep confirmation promise. Tap **Schedule Pre-Order**.
-4. **0:45–1:05 — 10:50 AM pop-up & refund:** Trigger the confirm modal; in **Ops Math / Demo Controls**, toggle batch size `1/4 → 4/4` to show the live refund (`₹0 → ₹20`) and economics change. Mention auto-confirm if missed in class; tap **Confirm & Start Cooking**.
-5. **1:05–1:30 — Guard drop & MCP:** Advance tracking to **Dropped at Central Guard Desk**, show Pickup Pass `BB-402`, mark collected, then flash **MCP Tools** with a live tool call result.
 
-**Prototype evaluation fit:**
-- *Problem–solution fit:* every screen maps to the campus lunch pain and BreakBox pillars above.
-- *Core user journey:* morning pre-order → pre-prep confirm/refund → synchronized prep & ≤4-bag run → guard-desk pickup.
-- *Swiggy MCP usage:* real OAuth + `tools/list` + `tools/call` against `mcp.swiggy.com/food`.
-- *Feasibility:* core interaction, economics, operations views, and handoff SOP all demonstrated without production infrastructure.
+
+
+https://github.com/user-attachments/assets/340c9a33-377f-4f11-9203-5d4e0a090155
+
+
+
+
+
 
 ---
 
