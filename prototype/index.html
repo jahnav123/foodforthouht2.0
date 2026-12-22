@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy BreakBox — Interactive Prototype</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark">B</div>
+      <div>
+        <div class="brand-title">Swiggy BreakBox · Prototype</div>
+        <div class="brand-sub">Pre-order lunch · 1 km cluster · Max 4 orders/rider · Guard desk handoff</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="status-pill" id="mcpStatusPill">
+        <span class="status-dot"></span>
+        <span id="mcpStatusText">Local Campus Dataset (MCP-ready)</span>
+      </span>
+      <a class="link-btn" href="../deck/index.html">Open 5-Slide Deck →</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left: Student App Mobile Frame -->
+    <section class="phone-column">
+      <div class="phone-frame" id="phoneFrame">
+        <div class="phone-notch">
+          <span id="phoneClock">9:45 AM</span>
+          <div class="phone-pill"></div>
+          <span>5G · 92%</span>
+        </div>
+
+        <div class="app-header">
+          <div class="app-header-row">
+            <div class="app-loc">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FC8019" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div>
+                <div class="app-loc-title" id="headerCampus">Central Gate · Guard Desk</div>
+                <div class="app-loc-sub" id="headerSub">BreakBox · Same window for all students</div>
+              </div>
+            </div>
+            <span class="slot-chip" id="headerSlot">11:30–2:00 PM</span>
+          </div>
+          <div class="app-steps" id="appSteps"></div>
+        </div>
+
+        <div class="app-scroll" id="appScreen"></div>
+        <div class="app-footer-bar hidden" id="appFooter"></div>
+        <div class="modal-backdrop hidden" id="modalRoot"></div>
+        <div class="toast hidden" id="toastRoot"></div>
+      </div>
+      <p class="phone-caption">
+        Interactive student journey. Use the side console to simulate 1–4 batched orders, trigger the 10:50 AM confirmation pop-up, and inspect restaurant/rider/MCP views.
+      </p>
+    </section>
+
+    <!-- Right: Stakeholder & Walkthrough Console -->
+    <aside class="console-panel">
+      <div class="console-head">
+        <h2>Judge & Stakeholder Lens</h2>
+        <p>Live backend simulation aligned to our 5-slide business case — restaurant tickets, rider cap, unit economics, and Swiggy MCP adapter.</p>
+      </div>
+
+      <nav class="console-tabs" id="consoleTabs">
+        <button class="ctab active" data-tab="controls">Demo Controls</button>
+        <button class="ctab" data-tab="restaurant">Restaurant Ticket</button>
+        <button class="ctab" data-tab="rider">Rider Manifest</button>
+        <button class="ctab" data-tab="mcp">MCP Adapter</button>
+      </nav>
+
+      <div class="console-body" id="consoleBody"></div>
+    </aside>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy BreakBox Side Panel</title>
+  <link rel="stylesheet" href="./sidepanel.css" />
+</head>
+<body>
+  <header class="sp-header">
+    <div class="brand-row">
+      <div class="brand-left">
+        <div class="brand-icon">B</div>
+        <div>
+          <div class="brand-name">Swiggy BreakBox</div>
+          <div class="brand-window">11:30 AM – 2:00 PM · Central Guard Desk</div>
+        </div>
+      </div>
+      <span class="conn-pill" id="connPill"><span class="conn-dot"></span><span id="connLabel">Demo Mode</span></span>
+    </div>
+
+    <div class="conn-bar" id="connBar"></div>
+
+    <nav class="tabs" id="spTabs">
+      <button class="tab-btn active" data-tab="breakbox">BreakBox</button>
+      <button class="tab-btn" data-tab="livetab">Live Tab</button>
+      <button class="tab-btn" data-tab="mcp">MCP Tools</button>
+      <button class="tab-btn" data-tab="ops">Ops Math</button>
+    </nav>
+  </header>
+
+  <main class="sp-body" id="spBody"></main>
+  <div class="modal-mask hidden" id="modalRoot"></div>
+  <div class="toast hidden" id="toastRoot"></div>
+
+  <script type="module" src="./sidepanel.js"></script>
+</body>
+</html>

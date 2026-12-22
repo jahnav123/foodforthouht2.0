@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy BreakBox — 5-Slide Business Case Deck</title>
+  <link rel="stylesheet" href="./deck.css" />
+</head>
+<body>
+  <header class="deck-bar">
+    <div class="deck-brand">
+      <div class="deck-mark">B</div>
+      <span>Swiggy BreakBox · Food for Thought 2.0</span>
+    </div>
+    <div class="nav-pills" id="navPills">
+      <button class="npill active" data-go="0">1. Insight</button>
+      <button class="npill" data-go="1">2. Solution</button>
+      <button class="npill" data-go="2">3. Journey</button>
+      <button class="npill" data-go="3">4. Business Impact</button>
+      <button class="npill" data-go="4">5. Pilot & Scale</button>
+    </div>
+    <div class="deck-actions">
+      <button class="action-btn primary" id="btnPrint">Export PDF (5 Slides)</button>
+      <a class="action-btn" href="../prototype/index.html">Open Prototype →</a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- SLIDE 1: CAMPUS INSIGHT & PROBLEM -->
+    <section class="slide active" data-slide="0">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">01 · Campus Insight & Problem</span>
+          <h1 class="slide-title">Winning the 60-Minute Campus Lunch</h1>
+          <p class="slide-sub">Students often have just one fixed lunch hour. On-demand ordering and gate-waiting eat into it—pushing them toward crowded canteens, compromises, or skipped meals.</p>
+        </div>
+        <span class="slide-num">Slide 1 / 5</span>
+      </div>
+
+      <div class="slide-content">
+        <div class="grid-2-wide">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="scard dark">
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:10px;">
+                <div>
+                  <div class="big-stat">~60 min</div>
+                  <div class="stat-label">Typical lunch break</div>
+                </div>
+                <div>
+                  <div class="big-stat">30–45m</div>
+                  <div class="stat-label">Wait on live lunch orders*</div>
+                </div>
+                <div>
+                  <div class="big-stat">₹150</div>
+                  <div class="stat-label">Target student AOV*</div>
+                </div>
+              </div>
+              <p><strong>The gap:</strong> On-demand food delivery optimizes for immediacy, not predictability. During campus lunch breaks, delivery uncertainty—not lack of appetite—causes students to drop off.</p>
+            </div>
+
+            <div class="scard">
+              <h3>Why Swiggy Should Solve This</h3>
+              <ul>
+                <li><strong>Existing ecosystem fit:</strong> Swiggy already owns restaurants, delivery fleet, payments, tracking, and AI personalization—no unrelated category build required.</li>
+                <li><strong>Recover lost lunch demand:</strong> Captures orders currently lost to canteens or skipped meals instead of discounting peak single-order deliveries.</li>
+                <li><strong>Right to win:</strong> Campus density + fixed lunch hour unlock predictable batching that generic on-demand apps miss.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="scard placeholder" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+            <div>
+              <h3 style="color:#9A5B00;">Campus Validation (Insert Real Notes)</h3>
+              <p style="margin-bottom:8px;color:#7A4900;"><strong>Method:</strong> Informal student interviews on campus</p>
+              <ul style="color:#7A4900;">
+                <li><strong>Campus:</strong> [Add campus name & city]</li>
+                <li><strong>Sample size:</strong> [N] students spoken to</li>
+                <li><strong>Key finding 1:</strong> [e.g., how many skip ordering / settle for canteen due to wait or fee]</li>
+                <li><strong>Key finding 2:</strong> [e.g., typical budget & lunch break time]</li>
+                <li><strong>How it shaped BreakBox:</strong> [e.g., same fixed lunch window, guard drop point, budget filter]</li>
+              </ul>
+            </div>
+            <div style="font-size:10.5px;color:#9A5B00;background:rgba(255,255,255,0.6);padding:7px 9px;border-radius:8px;">
+              <strong>Integrity note:</strong> Placeholders intentionally left unfabricated—replace with your real interview notes before final PDF export.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>*Illustrative problem/market framing assumptions pending final campus interview sheet.</span>
+        <span>Confidential · Swiggy Food for Thought 2.0</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROPOSED SOLUTION -->
+    <section class="slide" data-slide="1">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">02 · Proposed Solution</span>
+          <h1 class="slide-title">Swiggy BreakBox: Scheduled, Batched & Guard-Dropped</h1>
+          <p class="slide-sub">A pre-order mode inside Swiggy Food built around one fixed campus lunch window—combining AI meal picking, invisible 1 km batching, and zero-wait prepaid pickup.</p>
+        </div>
+        <span class="slide-num">Slide 2 / 5</span>
+      </div>
+
+      <div class="slide-content">
+        <div class="grid-4">
+          <div class="scard orange-tint">
+            <h3>1. Fixed-Window Pre-Order</h3>
+            <p>All students pre-order for the <strong>same lunch window</strong> (<strong>11:30 AM – 2:00 PM</strong>). At <strong>10:50 AM</strong> before cooking begins, a <strong>Confirm / Edit / Cancel</strong> pop-up appears.</p>
+            <p style="margin-top:6px;font-weight:700;color:var(--swiggy-dark);">Missed pop-up → auto-confirms so lunch isn't lost.</p>
+          </div>
+
+          <div class="scard mint-tint">
+            <h3>2. Invisible Batch & Refund</h3>
+            <p>Checkout offers a simple toggle: <strong>Batch & Save</strong> vs <strong>Direct Solo</strong>. No group coordination needed.</p>
+            <p style="margin-top:6px;"><strong>Option B settlement:</strong> Pay ₹35 upfront; when 2–4 orders match, <strong>₹11–₹20 auto-refunds</strong>. Solo orders still go through.</p>
+          </div>
+
+          <div class="scard">
+            <h3>3. 1 km Cap · Max 4/Rider</h3>
+            <p>Only restaurants inside the <strong>same 1 km campus radius</strong> combine into a run, capped at <strong>max 4 orders per rider</strong>.</p>
+            <p style="margin-top:6px;font-weight:700;color:var(--ink);">Protects food warmth, sync prep & punctual drop.</p>
+          </div>
+
+          <div class="scard">
+            <h3>4. AI Picks & Guard Drop</h3>
+            <p><strong>AI meal engine</strong> ranks nearby warm meals using order history & budget—plus opt-in <strong>“Decide for me”</strong> (still gated by 10:50 AM confirm).</p>
+            <p style="margin-top:6px;"><strong>100% prepaid</strong> orders dropped with the <strong>central security guard</strong>.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="scard">
+            <h3>Why This Design Beats Naive “Group Ordering”</h3>
+            <ul>
+              <li><strong>Zero social friction:</strong> Students don't have to rally friends or track WhatsApp links—batching happens behind the scenes.</li>
+              <li><strong>Predictable cooking, not cold food:</strong> Restaurants start cooking at <strong>T−30 min</strong> (not when ordered at 9 AM), inside a strict 1 km ring.</li>
+              <li><strong>UPI-friendly & guaranteed:</strong> Charging full upfront + auto-refund eliminates pre-auth failures and broken solo promises.</li>
+            </ul>
+          </div>
+          <div class="scard" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <h3>Brief & Swiggy Ecosystem Alignment</h3>
+              <div class="tag-row" style="margin-top:6px;">
+                <span class="pill orange">Food Ordering & Discovery</span>
+                <span class="pill mint">Delivery & Fulfilment</span>
+                <span class="pill">Student Affordability</span>
+                <span class="pill orange">Campus Experience</span>
+                <span class="pill mint">AI-Led Suggestions</span>
+              </div>
+            </div>
+            <p style="margin-top:10px;"><strong>Core platform tie-in:</strong> Lives as a tab inside <strong>Swiggy Food</strong>; future phase plugs into <strong>Swiggy One</strong> student perks & Dineout quick takeaway.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Prototype demonstrates every rule above live: fixed window, 1 km exclusion, Option B refund slider, AI “Decide for me”, confirm pop-up & guard pass.</span>
+        <span>Confidential · Swiggy Food for Thought 2.0</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: USER JOURNEY & STAKEHOLDER VALUE -->
+    <section class="slide" data-slide="2">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">03 · User Journey & Ecosystem Experience</span>
+          <h1 class="slide-title">One Synchronized Flow, Four Winning Stakeholders</h1>
+          <p class="slide-sub">BreakBox aligns the morning order, off-peak kitchen prep, single-drop rider run, and guard-desk pickup around one predictable lunch clock.</p>
+        </div>
+        <span class="slide-num">Slide 3 / 5</span>
+      </div>
+
+      <div class="slide-content">
+        <div class="flow-strip">
+          <div class="flow-step">
+            <div class="step-idx">1</div>
+            <div class="step-time">Morning · Pre-Order</div>
+            <h4>AI Pick & Budget</h4>
+            <p>Student sets budget/diet or toggles <strong>AI “Decide for me”</strong> from ≤1 km travel-safe kitchens.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-idx">2</div>
+            <div class="step-time">Checkout</div>
+            <h4>Batch & Save Toggle</h4>
+            <p>Pays prepaid meal + ₹35 max fee (<strong>Option B</strong>). Chooses Batch & Save or Direct Solo.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-idx">3</div>
+            <div class="step-time">10:50 AM · T−40m</div>
+            <h4>Confirm Pop-Up</h4>
+            <p>Batch locks (1–4/rider). Instant refund alert (₹0–₹20) + <strong>Confirm / Edit / Cancel</strong> (auto-confirm if missed).</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-idx">4</div>
+            <div class="step-time">11:00–11:25 AM</div>
+            <h4>Prep & Single Run</h4>
+            <p>Kitchens cook off-peak. One rider picks up ≤4 bags in 1 km zone in insulated tote.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-idx">5</div>
+            <div class="step-time">11:35–11:55 AM</div>
+            <h4>Guard Desk Pickup</h4>
+            <p>Rider drops prepaid tagged bags (photo proof). Student grabs code <strong>BB-402</strong> with zero wait.</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="scard orange-tint">
+            <h3>Students</h3>
+            <ul>
+              <li>Predictable lunch arrival inside the 1-hr break</li>
+              <li>Up to <strong>57% lower delivery fee</strong> (₹35→₹15 at 4/4)</li>
+              <li>Zero decision fatigue with AI “Decide for me”</li>
+              <li>Full control before cooking starts</li>
+            </ul>
+          </div>
+          <div class="scard">
+            <h3>Restaurant Partners</h3>
+            <ul>
+              <li>Predictable prepaid tickets before lunch peak</li>
+              <li>Cook at 11:00 AM off-peak window, lower chaos</li>
+              <li>Travel-safe curated menu = fewer complaints</li>
+              <li>Zero COD cancellations</li>
+            </ul>
+          </div>
+          <div class="scard mint-tint">
+            <h3>Delivery Partners</h3>
+            <ul>
+              <li>Earn <strong>₹72/run at 4/4</strong> (+50% vs ₹48 single peak order)</li>
+              <li>One campus drop pin · ~1 min wait at guard desk</li>
+              <li>Short ≤1 km pickup ring = lower fuel cost</li>
+              <li>Max 4 bags keeps load safe & manageable</li>
+            </ul>
+          </div>
+          <div class="scard">
+            <h3>Swiggy Internal Ops</h3>
+            <ul>
+              <li>Reuses core dispatch, tracking & UPI refund rails</li>
+              <li>Zone clustering & auto-fallback if rider cancels at T−25</li>
+              <li><strong>Swiggy MCP adapter</strong> cleanly separates menu/search layer</li>
+              <li>Clear photo-proof SOP at guard desk</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Prototype walkthrough mirrors all 5 student steps + side stakeholder console (Restaurant Ticket, Rider Manifest & MCP Adapter logs).</span>
+        <span>Confidential · Swiggy Food for Thought 2.0</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: BUSINESS IMPACT & UNIT ECONOMICS -->
+    <section class="slide" data-slide="3">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">04 · Business Impact & Unit Economics</span>
+          <h1 class="slide-title">Margin-Positive Even Solo; Stronger at 2–4 Orders/Run</h1>
+          <p class="slide-sub">Strict 1 km clustering and zero campus gate-wait lower rider cost per order by up to 57% while raising rider trip earnings—turning budget student lunches sustainable.</p>
+        </div>
+        <span class="slide-num">Slide 4 / 5</span>
+      </div>
+
+      <div class="slide-content">
+        <div class="grid-2-wide">
+          <div class="scard">
+            <h3>Per-Order Contribution Model (Assumed ₹150 AOV · 20% Comm = ₹30)*</h3>
+            <table class="dtable" style="margin-top:6px;">
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Student Fee (Refund)</th>
+                  <th>Rider Total</th>
+                  <th>Rider / Ord</th>
+                  <th>Ops + PG</th>
+                  <th>Net CM / Ord</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="base">
+                  <td>Baseline peak (1:1)</td>
+                  <td>₹35 (—)</td>
+                  <td>₹48</td>
+                  <td>₹48.0</td>
+                  <td>₹5</td>
+                  <td>+₹12.0</td>
+                </tr>
+                <tr>
+                  <td>BreakBox · 1/4 (Solo)</td>
+                  <td>₹35 (₹0)</td>
+                  <td>₹42</td>
+                  <td>₹42.0</td>
+                  <td>₹9</td>
+                  <td class="pos">+₹14.0</td>
+                </tr>
+                <tr>
+                  <td>BreakBox · 2/4 batch</td>
+                  <td>₹24 (−₹11)</td>
+                  <td>₹52</td>
+                  <td>₹26.0</td>
+                  <td>₹9</td>
+                  <td class="pos">+₹19.0</td>
+                </tr>
+                <tr>
+                  <td>BreakBox · 3/4 batch</td>
+                  <td>₹18 (−₹17)</td>
+                  <td>₹62</td>
+                  <td>₹20.7</td>
+                  <td>₹9</td>
+                  <td class="pos">+₹18.3</td>
+                </tr>
+                <tr class="hl">
+                  <td>BreakBox · 4/4 (Max)</td>
+                  <td>₹15 (−₹20)</td>
+                  <td>₹72</td>
+                  <td>₹18.0</td>
+                  <td>₹9</td>
+                  <td class="pos">+₹18.0</td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="margin-top:8px;font-size:10.5px;color:var(--muted);">*Illustrative pilot assumptions: Rider base ₹42 + ₹10/extra bag (zero gate wait); BreakBox ops/bag amortization ₹4 + PG/support ₹5 = ₹9/ord. Refund settles automatically at 10:50 AM.</p>
+          </div>
+
+          <div class="scard">
+            <h3>Rider Cost vs Student Fee (₹ / Order)</h3>
+            <svg viewBox="0 0 340 190" width="100%" height="165" aria-label="Bar chart comparing rider cost and student fee across batch sizes">
+              <!-- grid lines -->
+              <line x1="34" y1="22" x2="328" y2="22" stroke="#EEF0F3" />
+              <line x1="34" y1="62" x2="328" y2="62" stroke="#EEF0F3" />
+              <line x1="34" y1="102" x2="328" y2="102" stroke="#EEF0F3" />
+              <line x1="34" y1="142" x2="328" y2="142" stroke="#CBD0D8" />
+              <text x="6" y="26" font-size="9" fill="#667085">₹50</text>
+              <text x="6" y="66" font-size="9" fill="#667085">₹33</text>
+              <text x="6" y="106" font-size="9" fill="#667085">₹17</text>
+              <text x="14" y="145" font-size="9" fill="#667085">₹0</text>
+
+              <!-- Baseline: Rider 48, Fee 35 -->
+              <rect x="46" y="27" width="18" height="115" rx="3" fill="#98A2B3" />
+              <rect x="66" y="58" width="18" height="84" rx="3" fill="#D0D5DD" />
+              <text x="65" y="156" font-size="9" text-anchor="middle" fill="#667085">Base</text>
+
+              <!-- N=1: Rider 42, Fee 35 -->
+              <rect x="106" y="41" width="18" height="101" rx="3" fill="#FC8019" />
+              <rect x="126" y="58" width="18" height="84" rx="3" fill="#1BA672" />
+              <text x="125" y="156" font-size="9" text-anchor="middle" fill="#3A404A">1/4</text>
+
+              <!-- N=2: Rider 26, Fee 24 -->
+              <rect x="164" y="80" width="18" height="62" rx="3" fill="#FC8019" />
+              <rect x="184" y="84" width="18" height="58" rx="3" fill="#1BA672" />
+              <text x="183" y="156" font-size="9" text-anchor="middle" fill="#3A404A">2/4</text>
+
+              <!-- N=3: Rider 20.7, Fee 18 -->
+              <rect x="222" y="92" width="18" height="50" rx="3" fill="#FC8019" />
+              <rect x="242" y="99" width="18" height="43" rx="3" fill="#1BA672" />
+              <text x="241" y="156" font-size="9" text-anchor="middle" fill="#3A404A">3/4</text>
+
+              <!-- N=4: Rider 18, Fee 15 -->
+              <rect x="280" y="99" width="18" height="43" rx="3" fill="#FC8019" />
+              <rect x="300" y="106" width="18" height="36" rx="3" fill="#1BA672" />
+              <text x="299" y="156" font-size="9" font-weight="700" text-anchor="middle" fill="#171A1F">4/4</text>
+
+              <!-- Legend -->
+              <rect x="64" y="170" width="10" height="10" rx="2" fill="#FC8019" />
+              <text x="78" y="179" font-size="9.5" fill="#3A404A">Rider cost / order</text>
+              <rect x="190" y="170" width="10" height="10" rx="2" fill="#1BA672" />
+              <text x="204" y="179" font-size="9.5" fill="#3A404A">Student final fee</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="scard mint-tint">
+            <div class="big-stat mint">−57%</div>
+            <div class="stat-label">Rider cost & student fee at 4/4</div>
+            <p style="margin-top:4px;">Rider cost drops ₹42 → ₹18/order; student saves ₹20 (₹35 → ₹15) automatically.</p>
+          </div>
+          <div class="scard orange-tint">
+            <div class="big-stat">+50%</div>
+            <div class="stat-label">Rider earnings per campus run</div>
+            <p style="margin-top:4px;">₹72 for one 20-min central drop vs ₹48 for a single peak order with gate wait.</p>
+          </div>
+          <div class="scard">
+            <h3 style="margin-bottom:4px;">Cannibalization Guardrails</h3>
+            <p>Even if an existing Swiggy lunch user switches to BreakBox, net CM moves <strong>+₹12 → +₹18/order</strong> once batched (2–4/4)—plus fee drops unlock <em>only</em> when real density exists.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Upside at scale: 40 orders/campus/day × 22 college days ≈ 880 monthly orders/campus (~₹1.32L GMV) before expanding to extra slots/hostels.</span>
+        <span>Confidential · Swiggy Food for Thought 2.0</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: EXECUTION PLAN, COST, RISKS & SCALE -->
+    <section class="slide" data-slide="4">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">05 · Execution Plan: Pilot → Scale</span>
+          <h1 class="slide-title">Low-Capex 4-Week Pilot with Clear Go / No-Go Gates</h1>
+          <p class="slide-sub">Validate operational reliability, real batch fill rate, and repeat habit on one campus before scaling across colleges and slots.</p>
+        </div>
+        <span class="slide-num">Slide 5 / 5</span>
+      </div>
+
+      <div class="slide-content">
+        <div class="grid-3">
+          <div class="scard orange-tint">
+            <span class="pill orange">Weeks 1–4 · Pilot</span>
+            <h3 style="margin-top:7px;">1 Campus · 1 Fixed Window</h3>
+            <ul>
+              <li>4–5 partner kitchens inside <strong>1 km</strong></li>
+              <li>1 central prepaid <strong>guard desk</strong> drop</li>
+              <li>AI ranking + Option B auto-refund</li>
+              <li>Daily manual ops check & feedback</li>
+            </ul>
+          </div>
+          <div class="scard">
+            <span class="pill mint">Months 2–4 · Expand</span>
+            <h3 style="margin-top:7px;">3–5 Campuses · Cluster Playbook</h3>
+            <ul>
+              <li>Support campus-specific lunch windows & extra runs</li>
+              <li>Onboard high-density residential colleges</li>
+              <li>Connect live <strong>Swiggy MCP</strong> menu/discovery</li>
+              <li>Test <strong>Swiggy One Student</strong> perks</li>
+            </ul>
+          </div>
+          <div class="scard">
+            <span class="pill">Month 5+ · Scale</span>
+            <h3 style="margin-top:7px;">City-Wide Campus Network</h3>
+            <ul>
+              <li>Reusable campus playbook (SOP + rack kit)</li>
+              <li>Extend to evening snacks & exam weeks</li>
+              <li>Explore Dineout quick-pickup combos</li>
+              <li>Automated demand-based kitchen routing</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="scard">
+            <h3>4-Week Pilot Cost Estimate & Go / No-Go Targets</h3>
+            <table class="dtable" style="margin-top:5px;">
+              <tbody>
+                <tr><td>Insulated batch bags (4) + color slot tags</td><td style="text-align:right;font-weight:700;">₹8,000</td></tr>
+                <tr><td>Guard desk drop rack + pickup signage</td><td style="text-align:right;font-weight:700;">₹4,000</td></tr>
+                <tr><td>Campus launch comms / student lead stipend</td><td style="text-align:right;font-weight:700;">₹8,000</td></tr>
+                <tr><td>Trial promo & edge-case recovery buffer</td><td style="text-align:right;font-weight:700;">₹8,000</td></tr>
+                <tr class="hl"><td><strong>Total Est. 4-Week Pilot Budget*</strong></td><td style="text-align:right;"><strong>~₹28,000</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="tag-row" style="margin-top:10px;">
+              <span class="pill mint">≥92% On-time (±5m)</span>
+              <span class="pill orange">≥2.8 Avg orders/run</span>
+              <span class="pill mint">≥30% W4 repeat</span>
+              <span class="pill">≤₹24 Rider cost/ord</span>
+              <span class="pill">&lt;2% Bag mix-ups</span>
+            </div>
+          </div>
+
+          <div class="scard">
+            <h3>Dependencies, Key Risks & Mitigations</h3>
+            <ul style="margin-top:4px;">
+              <li><strong>Campus security permission:</strong> Secure written sign-off for central prepaid drop rack + zero cash handling + rider drop photo proof.</li>
+              <li><strong>Student misses 10:50 AM pop-up:</strong> Clear opt-in rule—auto-confirms so lunch isn't missed; easy cancel/edit anytime before prep starts.</li>
+              <li><strong>Rider cancels / traffic delay at T−25m:</strong> Auto-reassign to priority single-order fleet; notify affected slot immediately.</li>
+              <li><strong>Cold or swapped bags:</strong> Strict 1 km radius, max 4 bags/rider, travel-safe menu, color-coded slot + order code label (<code>BB-402</code>).</li>
+              <li><strong>Exam / holiday demand dips:</strong> Toggle BreakBox schedule off automatically on non-teaching days.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>*Illustrative pilot budget estimate (excludes internal engineering sprint). Next step: attach real campus interview sheet + 90-sec prototype video walkthrough.</span>
+        <span>Confidential · Swiggy Food for Thought 2.0</span>
+      </div>
+    </section>
+
+    <div class="stage-nav">
+      <button class="action-btn" id="btnPrev">← Previous</button>
+      <span id="slideCounter">Slide 1 of 5 · Use ← / → arrow keys</span>
+      <button class="action-btn" id="btnNext">Next →</button>
+    </div>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const pills = Array.from(document.querySelectorAll(".npill"));
+    const counter = document.getElementById("slideCounter");
+    let current = 0;
+
+    function go(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      pills.forEach((p, i) => p.classList.toggle("active", i === current));
+      counter.textContent = `Slide ${current + 1} of ${slides.length} · Use ← / → arrow keys`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    pills.forEach((p) => p.addEventListener("click", () => go(Number(p.dataset.go))));
+    document.getElementById("btnPrev").addEventListener("click", () => go(current - 1));
+    document.getElementById("btnNext").addEventListener("click", () => go(current + 1));
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") go(current + 1);
+      if (e.key === "ArrowLeft") go(current - 1);
+    });
+  </script>
+</body>
+</html>

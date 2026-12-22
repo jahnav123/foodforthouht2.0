@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Swiggy BreakBox (Add-on Prototype)",
+  "version": "1.0.0",
+  "description": "Campus lunch BreakBox side-panel add-on that works alongside swiggy.com and the live Swiggy Food MCP server.",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.swiggy.com/*",
+    "https://swiggy.com/*",
+    "http://127.0.0.1:8787/*",
+    "http://localhost:8787/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open Swiggy BreakBox"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.swiggy.com/*",
+        "https://swiggy.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
