@@ -445,16 +445,22 @@ function renderBreakBoxTab() {
   elBody.querySelector("#btnPullTab").addEventListener("click", async () => {
     await readActiveSwiggyTab();
     if (state.pageContext?.dishCandidates?.length) {
-      state.meals = state.pageContext.dishCandidates.map((d, i) => ({
-        id: `tab-${i}`,
-        name: d.name,
-        restaurantName: state.pageContext.restaurantName || "Active swiggy.com tab",
-        price: d.price,
-        distanceKm: null,
-        veg: null,
-        tags: ["Open Tab"],
-        source: "swiggy-tab"
-      }));
+      state.meals = state.pageContext.dishCandidates
+        .filter(d => d.price >= 40 && d.price <= 400)
+        .map((d, i) => ({
+          id: `tab-${i}`,
+          name: d.name,
+          restaurantName: state.pageContext.restaurantName || "Active swiggy.com tab",
+          price: d.price,
+          distanceKm: null,
+          veg: null,
+          tags: ["Open Tab"],
+          source: "swiggy-tab"
+        }));
+      if (state.meals.length === 0) {
+        showToast("No individual menu items found — scroll to the menu section and retry");
+        return;
+      }
       state.mealsSource = "swiggy-tab";
       state.selectedMeal = state.meals[0];
       state.cart = [state.meals[0]];
@@ -605,16 +611,18 @@ function renderLiveTabInspector() {
   const useBtn = elBody.querySelector("#btnUseTabItems");
   if (useBtn) {
     useBtn.addEventListener("click", () => {
-      state.meals = state.pageContext.dishCandidates.map((d, i) => ({
-        id: `tab-${i}`,
-        name: d.name,
-        restaurantName: state.pageContext.restaurantName || "Active swiggy.com tab",
-        price: d.price,
-        distanceKm: null,
-        veg: null,
-        tags: ["Open Tab"],
-        source: "swiggy-tab"
-      }));
+      state.meals = state.pageContext.dishCandidates
+        .filter(d => d.price >= 40 && d.price <= 400)
+        .map((d, i) => ({
+          id: `tab-${i}`,
+          name: d.name,
+          restaurantName: state.pageContext.restaurantName || "Active swiggy.com tab",
+          price: d.price,
+          distanceKm: null,
+          veg: null,
+          tags: ["Open Tab"],
+          source: "swiggy-tab"
+        }));
       state.mealsSource = "swiggy-tab";
       state.selectedMeal = state.meals[0];
       state.cart = [state.meals[0]];

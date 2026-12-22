@@ -46,7 +46,7 @@ function extractVisibleContext() {
     const priceMatch = text.match(/₹\s?(\d{2,4})/);
     if (!priceMatch) continue;
     const price = Number(priceMatch[1]);
-    if (price < 40 || price > 1200) continue;
+    if (price < 40 || price > 400) continue;
 
     // Extract name — everything before the ₹ sign
     let nameGuess = text.split(/₹/)[0]
