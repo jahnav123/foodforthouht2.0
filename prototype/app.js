@@ -26,8 +26,9 @@ const state = {
   diet: "all",
   mood: "balanced",
   autoDecide: false,
-  selectedRestaurant: null,
-  selectedItem: null,
+  cart: [], // [{ restaurant, item }]
+  selectedRestaurant: null, // kept for console/manifest compatibility — mirrors cart[0]
+  selectedItem: null,       // mirrors cart[0]
   aiPick: null,
   batchMode: "batch", // batch | solo
   simulatedBatchSize: 4, // 1..4 for Option B demo
@@ -65,7 +66,11 @@ function stopConfirmTimer() {
 }
 
 function ensureSelectedMeal() {
-  if (state.selectedItem && state.selectedRestaurant) return;
+  if (state.cart.length > 0) {
+    state.selectedRestaurant = state.cart[0].restaurant;
+    state.selectedItem = state.cart[0].item;
+    return;
+  }
   const ranked = rankMeals({
     restaurants: state.restaurants,
     userProfile: state.userProfile,
@@ -75,9 +80,35 @@ function ensureSelectedMeal() {
   });
   const pick = ranked[0];
   if (pick) {
+    state.cart = [{ restaurant: pick.restaurant, item: pick.item }];
     state.selectedRestaurant = pick.restaurant;
     state.selectedItem = pick.item;
     state.aiPick = pick;
+  }
+}
+
+function cartTotal() {
+  return state.cart.reduce((s, e) => s + e.item.price, 0);
+}
+
+function cartItemNames() {
+  return state.cart.map(e => e.item.name).join(", ");
+}
+
+function toggleCartItem(restaurant, item) {
+  const idx = state.cart.findIndex(e => e.item.id === item.id);
+  if (idx >= 0) {
+    state.cart.splice(idx, 1);
+  } else {
+    state.cart.push({ restaurant, item });
+  }
+  // keep selectedItem/selectedRestaurant mirrors in sync
+  if (state.cart.length > 0) {
+    state.selectedRestaurant = state.cart[0].restaurant;
+    state.selectedItem = state.cart[0].item;
+  } else {
+    state.selectedRestaurant = null;
+    state.selectedItem = null;
   }
 }
 
@@ -226,6 +257,7 @@ function renderSetupScreen() {
       });
       if (pick) {
         state.aiPick = pick;
+        state.cart = [{ restaurant: pick.restaurant, item: pick.item }];
         state.selectedRestaurant = pick.restaurant;
         state.selectedItem = pick.item;
         await mcpAdapter.getMenu(pick.restaurant.id);
@@ -272,8 +304,8 @@ function renderDiscoverScreen() {
           <span class="meal-price">₹${c.item.price}</span>
           ${c.withinBudget ? `<span class="card-sub" style="color:var(--mint-dark);font-weight:700;"> · in budget</span>` : `<span class="card-sub" style="color:var(--danger);"> · +₹${c.item.price - state.budget} over</span>`}
         </div>
-        <button class="btn-primary btn-sm" data-pick-rest="${c.restaurant.id}" data-pick-item="${c.item.id}">
-          Select →
+        <button class="btn-primary btn-sm ${state.cart.some(e => e.item.id === c.item.id) ? "btn-in-cart" : ""}" data-pick-rest="${c.restaurant.id}" data-pick-item="${c.item.id}">
+          ${state.cart.some(e => e.item.id === c.item.id) ? "✓ Added — Remove" : "Add to Order +"}
         </button>
       </div>
     </div>
@@ -319,7 +351,10 @@ function renderDiscoverScreen() {
     ${state.discoverTab === "ai" ? aiTabHtml : restTabHtml}
   `;
 
-  elFooter.classList.add("hidden");
+  elFooter.classList.remove("hidden");
+  elFooter.innerHTML = state.cart.length > 0
+    ? `<button class="btn-primary" id="btnGoCheckout">Review Order (${state.cart.length} item${state.cart.length > 1 ? "s" : ""} · ₹${cartTotal()}) →</button>`
+    : `<div class="card-sub" style="text-align:center;padding:4px 0;">Add items to your order above</div>`;
 
   elScreen.querySelector("#btnBackSetup").addEventListener("click", () => {
     state.screen = "setup";
@@ -336,11 +371,9 @@ function renderDiscoverScreen() {
       const rest = state.restaurants.find((r) => r.id === btn.dataset.pickRest);
       const item = rest?.menu.find((m) => m.id === btn.dataset.pickItem);
       if (!rest || !item) return;
-      state.selectedRestaurant = rest;
-      state.selectedItem = item;
+      toggleCartItem(rest, item);
       state.aiPick = ranked.find((c) => c.item.id === item.id) || null;
-      await mcpAdapter.getMenu(rest.id);
-      state.screen = "checkout";
+      if (state.cart.length > 0) await mcpAdapter.getMenu(state.cart[0].restaurant.id);
       renderAll();
     });
   });
@@ -348,51 +381,61 @@ function renderDiscoverScreen() {
     btn.addEventListener("click", async () => {
       const rest = state.restaurants.find((r) => r.id === btn.dataset.restQuick);
       if (!rest) return;
-      state.selectedRestaurant = rest;
-      state.selectedItem = rest.menu[0];
+      toggleCartItem(rest, rest.menu[0]);
       await mcpAdapter.getMenu(rest.id);
-      state.screen = "checkout";
       renderAll();
     });
   });
+  const btnGoCheckout = elFooter.querySelector("#btnGoCheckout");
+  if (btnGoCheckout) {
+    btnGoCheckout.addEventListener("click", () => {
+      if (state.cart.length === 0) return;
+      state.screen = "checkout";
+      renderAll();
+    });
+  }
 }
 
 function renderCheckoutScreen() {
   ensureSelectedMeal();
-  const rest = state.selectedRestaurant;
-  const item = state.selectedItem;
-  const upfrontTotal = item.price + CAMPUS_CONFIG.fullDeliveryFee;
+  const total = cartTotal();
+  const upfrontTotal = total + CAMPUS_CONFIG.fullDeliveryFee;
   const preview = computeFeeSettlement({ batchMode: state.batchMode, batchSize: state.simulatedBatchSize });
+
+  const cartItemsHtml = state.cart.map((e) => `
+    <div class="card" style="margin-bottom:8px;">
+      <div class="meal-top">
+        <div class="meal-emoji" style="background:${e.restaurant.accent}18">${e.restaurant.emoji}</div>
+        <div class="meal-info">
+          <div class="meal-meta-row">
+            ${formatDietDot(e.item.diet)}
+            <span class="reason-chip gray">${e.restaurant.distanceKm} km · ${e.item.prepMins}m prep</span>
+          </div>
+          <div class="meal-name">${e.item.name}</div>
+          <div class="meal-rest">${e.restaurant.name} · ₹${e.item.price}</div>
+        </div>
+        <button class="btn-ghost btn-sm" style="flex-shrink:0;" data-remove-id="${e.item.id}">✕</button>
+      </div>
+    </div>
+  `).join("");
 
   elScreen.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
       <div style="font-size:15px;font-weight:800;">Review Pre-order</div>
-      <button class="btn-ghost btn-sm" id="btnChangeMeal">Change meal</button>
+      <button class="btn-ghost btn-sm" id="btnChangeMeal">Add / Change</button>
     </div>
 
     ${state.autoDecide && state.aiPick ? `
       <div class="card ai-card" style="padding:10px 12px;">
         <div class="card-title" style="margin-bottom:3px;">
           <span>✨ AI selected this for you</span>
-          <button class="btn-ghost btn-sm" id="btnSwapAi">Swap pick</button>
+          <button class="btn-ghost btn-sm" id="btnSwapAi">Swap top pick</button>
         </div>
         <div class="card-sub">${state.aiPick.reasons.join(" · ")}. You keep final control at the 10:50 AM confirmation pop-up.</div>
       </div>
     ` : ""}
 
-    <div class="card">
-      <div class="meal-top">
-        <div class="meal-emoji" style="background:${rest.accent}18">${rest.emoji}</div>
-        <div class="meal-info">
-          <div class="meal-meta-row">
-            ${formatDietDot(item.diet)}
-            <span class="reason-chip gray">${rest.distanceKm} km · ${item.prepMins}m prep</span>
-          </div>
-          <div class="meal-name">${item.name}</div>
-          <div class="meal-rest">${rest.name} · ₹${item.price}</div>
-        </div>
-      </div>
-    </div>
+    ${cartItemsHtml}
 
     <div class="card">
       <div class="card-title"><span>Delivery preference</span></div>
@@ -417,7 +460,8 @@ function renderCheckoutScreen() {
 
     <div class="card">
       <div class="card-title"><span>Payment Summary (Option B)</span></div>
-      <div class="bill-row"><span>Item total</span><span>₹${item.price}</span></div>
+      ${state.cart.map(e => `<div class="bill-row"><span>${e.item.name.slice(0, 30)}</span><span>₹${e.item.price}</span></div>`).join("")}
+      ${state.cart.length > 1 ? `<div class="bill-row" style="border-top:1px dashed var(--line);margin-top:3px;padding-top:5px;font-weight:700;"><span>Items subtotal (${state.cart.length})</span><span>₹${total}</span></div>` : ""}
       <div class="bill-row"><span>Delivery fee (charged upfront)</span><span>₹${CAMPUS_CONFIG.fullDeliveryFee}</span></div>
       <div class="bill-row total"><span>Pay now (Prepaid UPI)</span><span>₹${upfrontTotal}</span></div>
       ${state.batchMode === "batch" ? `
@@ -457,6 +501,7 @@ function renderCheckoutScreen() {
       const next = ranked[(currentIdx + 1) % ranked.length];
       if (next) {
         state.aiPick = next;
+        state.cart = [{ restaurant: next.restaurant, item: next.item }];
         state.selectedRestaurant = next.restaurant;
         state.selectedItem = next.item;
         showToast(`AI swapped to ${next.item.name}`);
@@ -464,6 +509,14 @@ function renderCheckoutScreen() {
       }
     });
   }
+  elScreen.querySelectorAll("[data-remove-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.cart = state.cart.filter(e => e.item.id !== btn.dataset.removeId);
+      if (state.cart.length === 0) { state.screen = "discover"; }
+      else { state.selectedRestaurant = state.cart[0].restaurant; state.selectedItem = state.cart[0].item; }
+      renderAll();
+    });
+  });
   elScreen.querySelectorAll("[data-bmode]").forEach((card) => {
     card.addEventListener("click", () => {
       state.batchMode = card.dataset.bmode;
@@ -475,7 +528,7 @@ function renderCheckoutScreen() {
     state.autoConfirmedByTimer = false;
     state.trackingStage = 0;
     await mcpAdapter.finalizeBatchPlan({
-      order: item.name,
+      order: cartItemNames(),
       batchMode: state.batchMode,
       targetBatchSize: state.simulatedBatchSize
     });
@@ -500,8 +553,8 @@ function renderScheduledScreen() {
         <span class="reason-chip orange">PRE-ORDER SCHEDULED</span>
         <span class="reason-chip gray">${state.orderCode}</span>
       </div>
-      <div style="font-size:16px;font-weight:800;margin-bottom:3px;">${item.name}</div>
-      <div class="card-sub">${rest.name} · ${state.batchMode === "batch" ? "Batch & Save enabled" : "Direct Solo"} · Paid ₹${item.price + CAMPUS_CONFIG.fullDeliveryFee}</div>
+      <div style="font-size:16px;font-weight:800;margin-bottom:3px;">${state.cart.map(e => e.item.name).join(", ")}</div>
+      <div class="card-sub">${state.cart[0]?.restaurant.name}${state.cart.length > 1 ? ` +${state.cart.length - 1} more` : ""} · ${state.batchMode === "batch" ? "Batch & Save enabled" : "Direct Solo"} · Paid ₹${cartTotal() + CAMPUS_CONFIG.fullDeliveryFee}</div>
     </div>
 
     <div class="card">
@@ -510,7 +563,7 @@ function renderScheduledScreen() {
         <div class="tl-item done">
           <div class="tl-dot"></div>
           <div>
-            <div class="tl-title">Pre-order paid (₹${item.price + 35})</div>
+            <div class="tl-title">Pre-order paid (₹${cartTotal() + 35})</div>
             <div class="tl-desc">9:50 AM · Locked slot: ${CAMPUS_CONFIG.lunchWindow.label}</div>
           </div>
         </div>
@@ -579,7 +632,7 @@ async function confirmOrderNow(byAutoTimer = false) {
   state.autoConfirmedByTimer = byAutoTimer;
   state.trackingStage = 0;
   await mcpAdapter.finalizeBatchPlan({
-    order: state.selectedItem?.name || "Lunch",
+    order: cartItemNames(),
     batchMode: state.batchMode,
     targetBatchSize: state.simulatedBatchSize
   });
@@ -616,7 +669,7 @@ function renderModal() {
         Ready to start your lunch?
       </div>
       <p class="card-sub" style="margin-bottom:10px;">
-        <strong>${state.selectedRestaurant.name}</strong> starts cooking <strong>${state.selectedItem.name}</strong> at 11:00 AM. If you miss this pop-up, it <strong>auto-confirms</strong> so you don't miss lunch.
+        <strong>${state.cart[0]?.restaurant.name || "Kitchen"}</strong> starts cooking <strong>${state.cart.map(e => e.item.name).join(", ")}</strong> at 11:00 AM. If you miss this pop-up, it <strong>auto-confirms</strong> so you don't miss lunch.
       </p>
 
       <div class="notice-box" style="margin-bottom:12px;">
@@ -675,7 +728,7 @@ function renderTrackingScreen() {
       </div>
       <div class="pass-code">${state.orderCode}</div>
       <div style="font-size:12px;opacity:0.9;">
-        <strong>${state.userProfile.name}</strong> · ${state.selectedItem.name}
+        <strong>${state.userProfile.name}</strong> · ${state.cart.map(e => e.item.name).join(", ")}
       </div>
       <div style="font-size:11px;opacity:0.72;margin-top:4px;">
         📍 ${CAMPUS_CONFIG.pickupPoint} · Window ${CAMPUS_CONFIG.lunchWindow.handoffWindow}
@@ -789,7 +842,7 @@ function renderCancelledScreen() {
       <div style="font-size:36px;margin-bottom:8px;">↩️</div>
       <div style="font-size:17px;font-weight:800;margin-bottom:6px;">Order Cancelled Before Cooking</div>
       <div class="card-sub" style="margin-bottom:14px;">
-        Zero food wasted. Full refund of <strong>₹${(state.selectedItem?.price || 149) + 35}</strong> initiated to your original payment method.
+        Zero food wasted. Full refund of <strong>₹${cartTotal() + 35}</strong> initiated to your original payment method.
       </div>
       <button class="btn-primary" id="btnBackToOrder">Browse Meals Again</button>
     </div>
@@ -811,6 +864,9 @@ function resetDemo() {
   state.autoConfirmedByTimer = false;
   state.batchMode = "batch";
   state.simulatedBatchSize = 4;
+  state.cart = [];
+  state.selectedRestaurant = null;
+  state.selectedItem = null;
   renderAll();
   showToast("Demo reset to start");
 }
@@ -900,7 +956,7 @@ function renderConsole() {
         state.simulatedBatchSize = Number(btn.dataset.simN);
         state.batchMode = "batch";
         await mcpAdapter.finalizeBatchPlan({
-          order: state.selectedItem?.name || "Lunch",
+          order: cartItemNames(),
           batchMode: "batch",
           targetBatchSize: state.simulatedBatchSize
         });

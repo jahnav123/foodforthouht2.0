@@ -24,7 +24,8 @@ const state = {
   diet: "all",
   mood: "balanced",
   autoDecide: false,
-  selectedMeal: FALLBACK_MEALS[0],
+  cart: [],             // [{ ...meal }] — multiple items
+  selectedMeal: FALLBACK_MEALS[0], // kept for compat — mirrors cart[0]
   batchMode: "batch", // batch | solo
   batchSize: 4,
   orderStage: "pick", // pick | scheduled | tracking | collected | cancelled
@@ -252,7 +253,8 @@ function renderBreakBoxTab() {
     diet: state.diet,
     mood: state.mood
   });
-  const chosen = state.selectedMeal || ranked[0] || FALLBACK_MEALS[0];
+  if (state.cart.length === 0 && ranked[0]) state.cart = [ranked[0]];
+  const cartTotal = state.cart.reduce((s, m) => s + m.price, 0);
   const settlement = computeFeeSettlement(state.batchMode, state.batchSize);
   const sourceBadge =
     state.mealsSource === "live-mcp"
@@ -269,7 +271,7 @@ function renderBreakBoxTab() {
           <span class="badge sim">SIMULATED BREAKBOX</span>
         </div>
         <div class="pass-code">BB-402</div>
-        <div style="font-size:12px;">${chosen.name}</div>
+        <div style="font-size:12px;">${state.cart.map(m => m.name).join(", ")}</div>
         <div style="font-size:10.5px;opacity:0.75;margin-top:3px;">
           📍 ${BREAKBOX_CONFIG.pickupPoint} · ${BREAKBOX_CONFIG.handoffWindow}
         </div>
@@ -313,7 +315,7 @@ function renderBreakBoxTab() {
     const col = elBody.querySelector("#btnMarkCollected");
     if (col) col.addEventListener("click", () => { state.orderStage = "collected"; renderBody(); });
     const rst = elBody.querySelector("#btnNewOrder");
-    if (rst) rst.addEventListener("click", () => { state.orderStage = "pick"; state.trackingStep = 0; state.autoConfirmed = false; renderBody(); });
+    if (rst) rst.addEventListener("click", () => { state.orderStage = "pick"; state.trackingStep = 0; state.autoConfirmed = false; state.cart = []; state.selectedMeal = FALLBACK_MEALS[0]; renderBody(); });
     return;
   }
 
@@ -322,7 +324,7 @@ function renderBreakBoxTab() {
       <div class="card" style="text-align:center;padding:20px 14px;">
         <div style="font-size:28px;margin-bottom:6px;">↩️</div>
         <div style="font-weight:800;font-size:14px;margin-bottom:4px;">Cancelled Before Cooking</div>
-        <div class="muted" style="margin-bottom:12px;">Zero food wasted · Full refund of ₹${chosen.price + 35} simulated.</div>
+        <div class="muted" style="margin-bottom:12px;">Zero food wasted · Full refund of ₹${cartTotal + 35} simulated.</div>
         <button class="btn" id="btnResumePick">Back to BreakBox</button>
       </div>
     `;
@@ -375,7 +377,7 @@ function renderBreakBoxTab() {
         ${sourceBadge}
       </div>
       ${ranked.slice(0, 5).map((m) => `
-        <div class="meal-item ${chosen.id === m.id ? "selected" : ""}" data-meal-id="${m.id}">
+        <div class="meal-item ${state.cart.some(c => c.id === m.id) ? "selected" : ""}" data-meal-id="${m.id}">
           <div class="meal-head">
             <div>
               <div class="meal-title">${m.name}</div>
@@ -387,8 +389,8 @@ function renderBreakBoxTab() {
             ${m.reasons.map((r) => `<span class="badge">${r}</span>`).join("")}
           </div>
           <div class="row" style="justify-content:flex-end;">
-            <button class="btn ${chosen.id === m.id ? "mint" : "ghost"} sm" data-choose-id="${m.id}">
-              ${chosen.id === m.id ? "✓ Selected" : "Select"}
+            <button class="btn ${state.cart.some(c => c.id === m.id) ? "mint" : "ghost"} sm" data-choose-id="${m.id}">
+              ${state.cart.some(c => c.id === m.id) ? "✓ Added — Remove" : "Add +"}
             </button>
           </div>
         </div>
@@ -427,9 +429,10 @@ function renderBreakBoxTab() {
       ` : ""}
 
       <div style="margin-top:9px;">
-        <div class="bill-row"><span>${chosen.name.slice(0, 28)}</span><span>₹${chosen.price}</span></div>
+        ${state.cart.map(m => `<div class="bill-row"><span>${m.name.slice(0, 28)}</span><span>₹${m.price}</span></div>`).join("")}
+        ${state.cart.length > 1 ? `<div class="bill-row" style="border-top:1px dashed var(--line);margin-top:3px;padding-top:4px;font-weight:700;"><span>Items subtotal (${state.cart.length})</span><span>₹${cartTotal}</span></div>` : ""}
         <div class="bill-row"><span>Delivery fee (charged upfront)</span><span>₹35</span></div>
-        <div class="bill-row total"><span>Prepaid now</span><span>₹${chosen.price + 35}</span></div>
+        <div class="bill-row total"><span>Prepaid now</span><span>₹${cartTotal + 35}</span></div>
         ${state.batchMode === "batch" ? `<div class="bill-row refund"><span>Est. auto-refund (${settlement.n}/4)</span><span>− ₹${settlement.refund}</span></div>` : ""}
       </div>
 
@@ -458,6 +461,7 @@ function renderBreakBoxTab() {
       }));
       state.mealsSource = "swiggy-tab";
       state.selectedMeal = state.meals[0];
+      state.cart = [state.meals[0]];
       renderBody();
     }
   });
@@ -469,6 +473,7 @@ function renderBreakBoxTab() {
   elBody.querySelectorAll("[data-mood]").forEach((b) => b.addEventListener("click", () => { state.mood = b.dataset.mood; renderBody(); }));
   elBody.querySelector("#btnAiPick").addEventListener("click", () => {
     if (ranked[0]) {
+      state.cart = [ranked[0]];
       state.selectedMeal = ranked[0];
       state.autoDecide = true;
       showToast(`AI picked ${ranked[0].name} (₹${ranked[0].price})`);
@@ -477,22 +482,29 @@ function renderBreakBoxTab() {
   });
   elBody.querySelectorAll("[data-choose-id]").forEach((b) => b.addEventListener("click", () => {
     const found = state.meals.find((m) => m.id === b.dataset.chooseId);
-    if (found) { state.selectedMeal = found; renderBody(); }
+    if (found) {
+      const idx = state.cart.findIndex(c => c.id === found.id);
+      if (idx >= 0) state.cart.splice(idx, 1);
+      else state.cart.push(found);
+      state.selectedMeal = state.cart[0] || FALLBACK_MEALS[0];
+      renderBody();
+    }
   }));
   elBody.querySelectorAll("[data-bmode]").forEach((c) => c.addEventListener("click", () => { state.batchMode = c.dataset.bmode; renderBody(); }));
   elBody.querySelectorAll("[data-bn]").forEach((b) => b.addEventListener("click", () => { state.batchSize = Number(b.dataset.bn); renderBody(); }));
-  elBody.querySelector("#btnSchedule").addEventListener("click", () => openConfirmModal(chosen));
+  elBody.querySelector("#btnSchedule").addEventListener("click", () => openConfirmModal());
 }
 
-function openConfirmModal(chosen) {
+function openConfirmModal() {
   stopTimer();
   state.confirmOpen = true;
   state.confirmCountdown = 18;
+  const itemNames = state.cart.map(m => m.name).join(", ");
   try {
     chrome.runtime.sendMessage({
       type: "SHOW_BREAKBOX_NOTIFICATION",
       title: "Swiggy BreakBox · 10:50 AM Confirm",
-      message: `Confirm, edit, or cancel ${chosen.name} before 11:00 AM prep starts.`
+      message: `Confirm, edit, or cancel ${itemNames} before 11:00 AM prep starts.`
     });
   } catch {
     // ignore notification errors
@@ -527,7 +539,8 @@ function renderModal() {
     elModal.innerHTML = "";
     return;
   }
-  const chosen = state.selectedMeal || FALLBACK_MEALS[0];
+  const chosen = state.cart[0] || FALLBACK_MEALS[0];
+  const cartTotal = state.cart.reduce((s, m) => s + m.price, 0);
   const s = computeFeeSettlement(state.batchMode, state.batchSize);
   elModal.classList.remove("hidden");
   elModal.innerHTML = `
@@ -538,7 +551,7 @@ function renderModal() {
       </div>
       <div style="font-size:15px;font-weight:800;margin-bottom:4px;">Ready to start cooking?</div>
       <p class="muted" style="margin-bottom:8px;">
-        <strong>${chosen.name}</strong> starts prepping at <strong>11:00 AM</strong>. If missed, it <strong>auto-confirms</strong> so you don't miss lunch.
+        <strong>${state.cart.map(m => m.name).join(", ")}</strong> starts prepping at <strong>11:00 AM</strong>. If missed, it <strong>auto-confirms</strong> so you don't miss lunch.
       </p>
       <div class="card mint" style="padding:8px 10px;margin-bottom:10px;font-size:11px;color:var(--mint-dark);">
         ${state.batchMode === "batch"
@@ -608,6 +621,7 @@ function renderLiveTabInspector() {
       }));
       state.mealsSource = "swiggy-tab";
       state.selectedMeal = state.meals[0];
+      state.cart = [state.meals[0]];
       state.tab = "breakbox";
       renderHeader();
       renderBody();
