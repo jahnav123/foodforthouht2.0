@@ -222,18 +222,11 @@ function renderHeader() {
     });
   } else if (state.bridgeReachable) {
     elConnPill.className = "conn-pill";
-    elConnLabel.textContent = "Bridge Ready";
+    elConnLabel.textContent = "Demo Mode";
     elConnBar.innerHTML = `
-      <span class="muted">Local bridge online. Sign in to load live Swiggy data.</span>
-      <div class="row">
-        <button class="btn sm" id="btnConnectMcp">Connect Swiggy</button>
-        <button class="btn ghost sm" id="btnRefreshBridge">↻</button>
-      </div>
+      <span class="muted">Running on local campus dataset.</span>
+      <button class="btn ghost sm" id="btnRefreshBridge">↻</button>
     `;
-    elConnBar.querySelector("#btnConnectMcp").addEventListener("click", () => {
-      chrome.tabs.create({ url: `${BRIDGE_URL}/auth/start` });
-      showToast("Complete Swiggy OTP login in the opened tab, then tap ↻");
-    });
   } else {
     elConnPill.className = "conn-pill";
     elConnLabel.textContent = "Demo / Tab Mode";
