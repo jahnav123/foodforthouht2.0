@@ -3,8 +3,8 @@
 > **Competition:** Swiggy Food for Thought 2.0  
 > **Confidentiality:** Do not publish, showcase, or share publicly without prior Swiggy approval.  
 > **Companion Deliverables:**
-> - 5-Slide Interactive / Printable Deck: [deck/index.html](file:///Users/jahnavibandarupalli/foodforthouht2.0/deck/index.html)
-> - Interactive Webapp Prototype: [prototype/index.html](file:///Users/jahnavibandarupalli/foodforthouht2.0/prototype/index.html)
+> - 5-Slide Interactive / Printable Deck: [deck/index.html](./deck/index.html)
+> - Chrome Extension Prototype: [extension/](./extension/) (+ [bridge/](./bridge/) for live Swiggy MCP)
 
 ---
 
@@ -72,14 +72,14 @@ Assumptions: **₹150 AOV**, **20% restaurant commission (`₹30`)**, **rider ba
 
 ---
 
-## 90-Second Prototype Video Walkthrough Script
-1. **0:00–0:15 (Setup & AI):** Show `11:30 AM – 2:00 PM` fixed window, set budget `₹160`, toggle **AI “Decide for me”**, click **Let AI Pick My Lunch**.
-2. **0:15–0:30 (1 km Rule):** Briefly switch to **1 km Cluster** tab showing 4 eligible restaurants (`0.4–0.9 km`) vs the dimmed `1.6 km` restaurant excluded to keep food hot.
-3. **0:30–0:45 (Checkout & Option B):** Point out invisible **Batch & Save** vs **Direct (Solo)**, `₹35` upfront prepaid fee, and the pre-prep confirmation promise. Tap **Pre-order & Pay**.
-4. **0:45–1:05 (Pre-Prep Pop-up & Refund):** Trigger the **10:50 AM Confirm Pop-up**, toggle batch size `1/4 → 4/4` in the side console to show the live refund changing (`₹0 → ₹20`), mention auto-confirm if missed in class, tap **Confirm & Start Cooking**.
-5. **1:05–1:30 (Guard Drop, Ops & MCP):** Advance tracking to **Dropped at Central Guard Desk**, show Pickup Pass `BB-402`, click **Mark Order Collected**, and flash **Restaurant Ticket**, **Rider Manifest**, and **MCP Adapter** logs.
+## 90-Second Prototype Video Walkthrough Script (Extension)
+1. **0:00–0:15 (Setup & AI):** Open the BreakBox side panel on `swiggy.com`. Show `11:30 AM – 2:00 PM` fixed window, set budget `₹160`, toggle **AI “Decide for me”**, click **Let AI Pick My Lunch**.
+2. **0:15–0:30 (Live context / 1 km rule):** Show the **Live Tab** / MCP context (read-only from swiggy.com) and explain the ≤1 km eligible-cluster rule (farther restaurants excluded to keep food hot).
+3. **0:30–0:45 (Checkout & Option B):** Point out **Batch & Save** vs **Direct (Solo)**, `₹35` upfront prepaid fee, and the pre-prep confirmation promise. Tap **Schedule Pre-Order**.
+4. **0:45–1:05 (Pre-Prep Pop-up & Refund):** Trigger the **10:50 AM Confirm Pop-up**, show batch-size simulation in **Ops Math / Demo Controls** (`1/4 → 4/4`) with refund changing (`₹0 → ₹20`), mention auto-confirm if missed in class, tap **Confirm & Start Cooking**.
+5. **1:05–1:30 (Guard Drop & MCP):** Advance tracking to **Dropped at Central Guard Desk**, show Pickup Pass `BB-402`, mark collected, then show **MCP Tools** tab with live Swiggy MCP connection/tool call (or bridge status).
 
 ---
 
 ## Quick Note on Swiggy MCP
-No live Swiggy MCP endpoint/credentials were configured in this workspace during build, so [prototype/mcp-adapter.js](file:///Users/jahnavibandarupalli/foodforthouht2.0/prototype/mcp-adapter.js) cleanly abstracts `search_restaurants`, `get_menu`, `get_user_profile`, and `finalize_batch` over a realistic local 1 km campus dataset. If you get a live Swiggy MCP proxy URL before recording, paste it into the **MCP Adapter** tab in the prototype UI.
+The extension connects to live Swiggy Food MCP via the local OAuth 2.1 + PKCE bridge (`node bridge/server.js` → `https://mcp.swiggy.com/food`). Tokens are kept in memory only. The BreakBox flow also works in simulated mode when MCP is not connected. See [extension/README.md](./extension/README.md).
