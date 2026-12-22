@@ -1,9 +1,6 @@
 # Swiggy BreakBox — Food for Thought 2.0
 
 **Scheduled, batched, guard-desk campus lunch** — a Chrome side-panel prototype integrated with the live **Swiggy Food MCP** server, submitted for **Swiggy Food for Thought 2.0**.
-
-> **Confidentiality:** This repository contains competition submission material. Do not publish, showcase, deploy publicly, or share outside the submission process without prior written approval from Swiggy.
-
 ---
 
 ## 1. Submission Overview
@@ -116,11 +113,3 @@ The bridge listens on `http://127.0.0.1:8787` and connects to `https://mcp.swigg
     ├── icons/           # Extension icons
     └── README.md        # Extension setup and live/simulated details
 ```
-
----
-
-## 7. Before Final Submission
-
-1. Replace the **Campus Validation** placeholders in [`BUSINESS_CASE.md`](./BUSINESS_CASE.md) with real campus name/city, interview sample size, 2–3 verbatim findings, and how they shaped BreakBox. Do not fabricate research data.
-2. Record the ~90-second video walkthrough from Section 5, including a live MCP connection/tool call where available.
-3. Verify the submission stays private — no public repository, deployment, or social showcase without Swiggy's approval.
